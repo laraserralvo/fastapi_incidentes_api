@@ -14,7 +14,7 @@ usuario_fake = {
 }
 
 def crear_token(data: dict):
-    expire = datetime.utcnow() + timedelta(hours=1)
+    expire = datetime() + timedelta(hours=1)
     data.update({"exp": expire})
     return jwt.encode(data, SECRET_KEY, algorithm=ALGORITHM)
 
